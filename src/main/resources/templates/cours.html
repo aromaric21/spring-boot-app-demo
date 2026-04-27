@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Page de gestion des cours</title>
+</head>
+<body>
+
+    <h1 th:text="${intitule}">Page de gestion des cours proprement parlés</h1>
+    <h1 th:inline="text">Le cours demandé est [[${intitule}]]</h1>
+</body>
+</html>
