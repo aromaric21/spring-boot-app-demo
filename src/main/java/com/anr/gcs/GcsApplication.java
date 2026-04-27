@@ -32,13 +32,7 @@ public class GcsApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
-		Cours cours= coursDAO.findById(1L).get();
-		if(cours !=null) {
-			cours.setIntitule("Rattrappage en Maths");
-			cours.setRemarque("Nous avons abordé le théorème de Pythagore");
-			coursDAO.save(cours);
-		}
-		
+		coursDAO.deleteById(1L);
 		
 	}
 
