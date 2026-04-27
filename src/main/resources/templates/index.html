@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
 <title>BIENVENUE DANS NOTRE APPLICATION DE GESTION DES COURS SCOLAIRE</title>
@@ -7,5 +7,8 @@
 <body>
 
     <h1>BIENVENUE DANS NOTRE APPLICATION DE GESTION DES COURS SCOLAIRE</h1>
+    <a th:href="@{/cours/histoire}">Cours</a>
+    <a th:href="@{/etudiants}">Etudiants</a>
+    <a th:href="@{/enseignants}">Enseignants</a>
 </body>
 </html>

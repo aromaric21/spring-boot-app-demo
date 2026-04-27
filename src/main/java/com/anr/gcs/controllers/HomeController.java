@@ -20,4 +20,14 @@ public class HomeController {
 		model.addAttribute("intitule", intitule);
 		return "cours";
 	}
+	
+	@GetMapping("/enseignants")
+	private String enseignant() {
+		return "enseignant";
+	}
+	
+	@GetMapping("/etudiants")
+	private String etudiant() {
+		return "etudiant";
+	}
 }
