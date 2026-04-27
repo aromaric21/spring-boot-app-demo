@@ -10,7 +10,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "etudians")
+@Table(name = "etudiants")
 public class Etudiant{
 	
 	@Id

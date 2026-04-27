@@ -8,7 +8,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="participation")
+@Table(name="participations")
 public class Participation {
 
 	@Id
