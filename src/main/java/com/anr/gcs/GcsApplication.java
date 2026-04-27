@@ -32,29 +32,13 @@ public class GcsApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
-		Enseignant e= new Enseignant();
-		e.setNom("ADJEI OI");
-		e.setEmail("adjei@gmail.com");
-		e.setTelephone("0747061012");
-		e.setFonction("Consultant Spring Boot");
+		Cours cours= coursDAO.findById(1L).get();
+		if(cours !=null) {
+			cours.setIntitule("Rattrappage en Maths");
+			cours.setRemarque("Nous avons abordé le théorème de Pythagore");
+			coursDAO.save(cours);
+		}
 		
-		Enseignant result = enseignantDAO.save(e);
-		
-		Etudiant et = new Etudiant();
-		et.setNom("PAMELA");
-		et.setEmail("pami@gmail.com");
-		et.setTelephone("0102355802");
-		et.setMatricule("etud2026-01");
-		
-		etudiantDAO.save(et);
-		
-		Cours c= new Cours();
-		c.setIntitule("Spring Boot");
-		c.setDebut(new Date());
-		c.setDuree(2);
-		c.setEnseignant(result);
-		
-		coursDAO.save(c);
 		
 	}
 
