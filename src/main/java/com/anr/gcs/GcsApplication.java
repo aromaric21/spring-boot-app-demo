@@ -32,7 +32,7 @@ public class GcsApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
-		coursDAO.deleteById(1L);
+		
 		
 	}
 

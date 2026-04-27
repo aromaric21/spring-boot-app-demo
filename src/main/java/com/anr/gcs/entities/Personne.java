@@ -1,16 +1,30 @@
 package com.anr.gcs.entities;
 
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(discriminatorType = DiscriminatorType.STRING, name = "type")
 public abstract class Personne {
 	
-	private long id;
-	private String telephone;
-	private String email;
-	private String nom;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	protected long id;
+	protected String telephone;
+	protected String email;
+	protected String nom;
 	
 	public long getId() {
 		return id;
 	}
-	public void setId(long id) {
+	public void setId(long id) { 
 		this.id = id;
 	}
 	public String getTelephone() {

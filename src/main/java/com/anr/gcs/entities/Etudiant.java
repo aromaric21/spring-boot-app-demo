@@ -2,6 +2,7 @@ package com.anr.gcs.entities;
 
 import java.util.Collection;
 
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -10,15 +11,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "etudiants")
-public class Etudiant{
+@DiscriminatorValue("E")
+public class Etudiant extends Personne{
 	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
-	private String telephone;
-	private String email;
-	private String nom;
 	private String matricule;
 	@OneToMany(mappedBy = "etudiant")
 	private Collection<Participation> participation;
