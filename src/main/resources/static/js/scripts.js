@@ -1,3 +1,1 @@
-
-
-alert("Bienvenue Alphrom!");
+/*alert("Bienvenue Alphrom!");*/

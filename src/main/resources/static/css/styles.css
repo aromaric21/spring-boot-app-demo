@@ -1,10 +1,60 @@
-@charset "UTF-8";
+.header{
+	background: #26407F;
+	text-align: center;
+	height: 15%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
 
-a{
+.header h1{
+	text-shadow: 0px 0px 8px #010104;
+	color: #a4d7ff;
+	font-weight: 800;
+}
+
+html, body{
+	height:100%;
+	margin: 0;
+	font-family: 'Roboto';
+	font-size: medium;
+}
+
+.corps{
+	background: white;
+	text-align: center;
+	height: inherit;
+}
+
+.footer{
+	background: #26407E;
+	text-align: center;
+	height: 5%;
+}
+
+.container-fluid{
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.navigation a{
 	display: block;
-	color:#008000;
+	margin: 12px;
 }
 
 img{
-	width: 10%;
+	width: 100%;
+	opacity: 0.3
+}
+.card-header{
+	background-color: #ffdd01
+}
+
+.buttonGroup{
+	text-align: right;
+}
+
+.card-body{
+	text-align: justify;
 }

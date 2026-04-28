@@ -1,20 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{template}">
 <head>
 <meta charset="UTF-8">
-<title>BIENVENUE DANS NOTRE APPLICATION DE GESTION DES COURS SCOLAIRE</title>
- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" th:href="@{/css/styles.css}">
+<title>Page d'accueil</title>
 </head>
 <body>
-
-    <h1>BIENVENUE DANS NOTRE APPLICATION DE GESTION DES COURS SCOLAIRE</h1>
-    <a th:href="@{/cours/histoire}">Cours</a>
-    <a th:href="@{/etudiants}">Etudiants</a>
-    <a th:href="@{/enseignants}">Enseignants</a>
-    
-    <img alt="305" th:src="@{/images/305.jpeg}">
-    
-    <script type="text/javascript" th:src="@{/js/scripts.js}"></script>
+   <div layout:fragment="contenu">
+      PAGE D'ACCUEIL
+   </div>
 </body>
 </html>

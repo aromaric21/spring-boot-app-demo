@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{template}">
 <head>
 <meta charset="UTF-8">
 <title>Page de gestion des cours</title>
 </head>
 <body>
-
-    <h1 th:text="${intitule}">Page de gestion des cours proprement parlés</h1>
-    <h1 th:inline="text">Le cours demandé est [[${intitule}]]</h1>
+   <div layout:fragment="contenu">
+      PAGE DE GESTION DES COURS
+   </div>
 </body>
 </html>
