@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{template}">
+<head>
+<meta charset="UTF-8">
+<title>Liste des enseignants</title>
+</head>
+<body>
+   <div layout:fragment="contenu">      
+      <div class="table-responsive">
+          <table class="table">
+             <thead>
+                <tr>
+                   <th>ID</th>
+                   <th>NOM</th>
+                   <th>FONCTION</th>
+                   <th>TELEPHONE</th>
+                   <th>EMAIL</th>
+                </tr>
+             </thead>
+             <tbody>
+                 <tr th:each="e:${enseignants}">
+                    <td th:text="${e.id}"></td>
+                    <td th:text="${e.nom}"></td>
+                    <td th:text="${e.fonction}"></td>
+                    <td th:text="${e.telephone}"></td>
+                    <td th:text="${e.email}"></td>
+                 </tr>
+             </tbody>
+          </table>
+      </div>
+   </div>
+</body>
+</html>

@@ -15,7 +15,32 @@ public class Enseignant extends Personne{
 	@OneToMany(mappedBy = "enseignant") // Un Enseignant peux dispanser plusieurs cours
 	private Collection<Cours> cours;
 	 
-
+	
+	public long getId() {
+		return id;
+	}
+	public void setId(long id) { 
+		this.id = id;
+	}
+	public String getTelephone() {
+		return telephone;
+	}
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getNom() {
+		return nom;
+	}
+	public void setNom(String nom) {
+		this.nom = nom;
+	}
+	
 	public String getFonction() {
 		return fonction;
 	}
