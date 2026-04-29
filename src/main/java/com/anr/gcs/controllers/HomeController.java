@@ -7,46 +7,90 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import com.anr.gcs.dao.EnseignantDAO;
+import com.anr.gcs.dao.EtudiantDAO;
+import com.anr.gcs.dao.PersonneDAO;
 import com.anr.gcs.entities.Enseignant;
+import com.anr.gcs.entities.Etudiant;
+import com.anr.gcs.entities.Personne;
 
 @Controller
 public class HomeController {
 
 	@Autowired
 	EnseignantDAO enseignantDAO;
+	@Autowired
+	PersonneDAO personneDAO;
+	@Autowired
+	EtudiantDAO etudiantDAO;
 	
 	//http://localhost:8080/
 	@GetMapping("/")
-	private String home() {
+	private String home(Model model) {
+		model.addAttribute("a", "active");
+		model.addAttribute("title", "TABLEAU DE BOARD");
 		return "index";
 	}
 	
 	@GetMapping("/cours/{nom}")
 	private String cours(@PathVariable(value="nom") String intitule, Model model) {
+		model.addAttribute("c", "active");
 		System.out.println("Paramètre recupéré:" +intitule);
 		model.addAttribute("intitule", intitule);
+		model.addAttribute("title", "GERER LES COURS");
 		return "cours";
 	}
 	
 	@GetMapping("/enseignants")
 	private String enseignant(Model model) {
+		model.addAttribute("f", "active");
 		List<Enseignant> enseignants = enseignantDAO.findAll();
 		model.addAttribute("enseignants", enseignants);
+		model.addAttribute("title", "LISTE DES ENSEIGNANTS");
 		return "enseignants/index";
+	}
+	
+	@PostMapping("enseignants/save")
+	private String enregistrerPersonne(Enseignant personne, Model model) {
+		model.addAttribute("f", "active");
+		Personne resultat = personneDAO.save(personne);
+		
+		if (resultat != null) {
+			model.addAttribute("message",
+					"Enseignant " + resultat.getNom() + " d'id " + resultat.getId() + " enregistré avec succès!!" );
+			model.addAttribute("enseignants", enseignantDAO.findAll());
+			model.addAttribute("title", "LISTE DES ENEIGNANTS");
+			return "enseignants/index";
+		}else {
+			return "enseignants/create";
+		}
+	}
+	
+	@GetMapping("/enseignants/create")
+	private String create(Model model) {
+		model.addAttribute("f", "active");
+		model.addAttribute("title", "AJOUTER UN ENSEIGNANT");
+		return "/enseignants/create";
 	}
 	
 	@GetMapping("/infos/{id}")
 	private String infos(@PathVariable(value= "id") long idEnseignant, Model model) {
+		model.addAttribute("f", "active");
 		Enseignant  enseignant = enseignantDAO.findById(idEnseignant)
 				.orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
 		model.addAttribute("enseignant", enseignant);
+		model.addAttribute("title", "INFO SUR UN ENSEIGNANT");
 		return "infos";
 	}
 	
 	@GetMapping("/etudiants")
-	private String etudiant() {
-		return "etudiant";
+	private String etudiant(Model model) {
+		model.addAttribute("e", "active");
+		List<Etudiant> etudiants = etudiantDAO.findAll();
+		model.addAttribute("etudiants", etudiants);
+		model.addAttribute("title", "LISTE DES ETUDIANTS");
+		return "etudiants/index";
 	}
 }

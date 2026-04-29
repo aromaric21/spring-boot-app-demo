@@ -3,11 +3,35 @@
 layout:decorate="~{template}">
 <head>
 <meta charset="UTF-8">
-<title>Liste de étudiants</title>
+<title>Liste des étudiants</title>
 </head>
 <body>
-   <div layout:fragment="contenu">
-      LISTE DES ETUDIANTS
+   <div layout:fragment="contenu">   
+      <a th:href="@{/etudiants/create}" class="btn btn-primary">Ajouter un étudiant</a>   
+      <div class="table-responsive">
+          <table class="table">
+             <thead>
+                <tr>
+                   <th>ID</th>
+                   <th>NOM</th>
+                   <th>MATRICULE</th>
+                   <th>TELEPHONE</th>
+                   <th>EMAIL</th>
+                </tr>
+             </thead>
+             <tbody>
+                 <th:bock th:each="e:${etudiants}">
+                    <tr>
+                    <td th:text="${e.id}"></td>
+                    <td th:text="${e.nom}"></td>
+                    <td th:text="${e.matricule}"></td>
+                    <td th:text="${e.telephone}"></td>
+                    <td th:text="${e.email}"></td>
+                 </tr>
+                 </th:bock>
+             </tbody>
+          </table>
+      </div>
    </div>
 </body>
 </html>

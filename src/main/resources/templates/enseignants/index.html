@@ -6,7 +6,11 @@ layout:decorate="~{template}">
 <title>Liste des enseignants</title>
 </head>
 <body>
-   <div layout:fragment="contenu">      
+   <div layout:fragment="contenu">   
+      <a th:href="@{/enseignants/create}" class="btn btn-primary">Ajouter un enseignant</a>
+      <th:block th:if="${message != null}">
+         <div class="alert alert-success" th:text="${message}"></div>
+      </th:block>   
       <div class="table-responsive">
           <table class="table">
              <thead>
