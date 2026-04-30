@@ -1,6 +1,8 @@
 package com.anr.gcs.controllers;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,6 +66,7 @@ public class HomeController {
 			model.addAttribute("title", "REMPLIR LA FICHE DE PRESENCE");
 			return "cours/presences";
 		}else {
+			model.addAttribute("participations", participations);
 			model.addAttribute("title", "FICHE DE COURS " + cours.getIntitule());
 			return "cours/infos";
 		}
@@ -72,8 +75,20 @@ public class HomeController {
 	@PostMapping("/cours/presence/valider/{id}")
 	private String validerPresence(Model model, @PathVariable("id") long id, double[] notes,
 			@RequestParam("id") long[] ids, int[] presents) {
-		
-		return "cours/presents";		
+		List<Long> idEtudiants = Arrays.stream(ids).boxed().toList();
+		List<Etudiant> etudiants = etudiantDAO.findAllById(idEtudiants);
+		Cours cours = coursDAO.findById(id).get();
+		List<Participation> participations = new ArrayList<Participation>();
+		for(int i=0; i<notes.length;i++) {
+			participations.add(new Participation(etudiants.get(i), cours, presents[i]==1?true:false, notes[i]));
+		}
+		List<Participation> saved = participationDAO.saveAll(participations);
+		model.addAttribute("participation", saved);
+		model.addAttribute("cours", cours);
+		model.addAttribute("message", "La liste de presence enrégistrer dans le système");
+		model.addAttribute("title", "FICHE DU COURS DE " + cours.getIntitule());
+		model.addAttribute("c", "active");
+		return "cours/infos";		
 	}
 	
 	@GetMapping("/cours/create")

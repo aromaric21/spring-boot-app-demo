@@ -21,9 +21,24 @@ public class Participation {
 	private double note;
 	private String observation;
 	private boolean present;
+		
 	
 	
-	
+	public Participation() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public Participation(Etudiant etudiant, Cours cours, boolean present, double note) {
+		super();
+		this.cours = cours;
+		this.etudiant = etudiant;
+		this.note = note;
+		this.present = present;
+	}
+
+
+
 	public long getIdParticipation() {
 		return idParticipation;
 	}

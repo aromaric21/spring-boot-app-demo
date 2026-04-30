@@ -26,6 +26,27 @@ layout:decorate="~{template}">
              </tbody>
           </table>
       </div>
+      <h3>FICHE DE PRESENCE</h3>
+         <div class="table-responsive">
+          <table class="table striped-table">
+             <thead>
+                 <tr>
+                    <td>MATRICULE</td>
+                    <td>NOM</td>
+                    <td>PRESENT(E)</td>
+                    <td>NOTES<i>/10</i></td>
+                 </tr>
+             </thead>
+             <tbody>
+                    <tr th:each="e:${participations}">
+                       <td th:text="${e?.etudiant?.matricule}"></td>
+                       <td th:text="${e?.etudiant?.nom}"></td>
+                       <td th:text="${e?.present==true} ?'present(e)':'absent(e)'"></td>
+                       <td th:text="${e?.note<0}?'Pas de note':${e?.note}"></td>
+                    </tr>
+             </tbody>
+          </table>
+      </div>
    </div>
 </body>
 </html>
