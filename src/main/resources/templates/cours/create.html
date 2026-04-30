@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{template}">
+<head>
+<meta charset="UTF-8">
+<title>Page d'accueil</title>
+</head>
+<body>
+   <div layout:fragment="contenu">
+      <div class="row">
+        <div class="col-md-6">
+            <form th:action="@{/cours/save}" method="post">
+            
+               <div class="form-group">
+                  <label for="intitule">Intitulé</label>
+                  <input type="text" name="intitule" class="form-control"/>
+               </div>
+              
+              <div class="form-group">
+                  <label for="debutString">Debut</label>
+                  <input type="datetime-local" name="debutString" class="form-control"/>
+               </div>
+               
+               <div class="form-group">
+                  <label for="enseignant.id">Enseignant</label>
+                  <select  name="enseignant.id" class="form-control">
+                     <option th:each="e:${enseignants}" th:value="${e.id}" th:text="${e.nom}"></option>
+                  </select>
+               </div>
+               
+               <div class="form-group">
+                  <label for="duree">Durée</label>
+                  <input type="number" name="duree" class="form-control"/>
+               </div>
+               
+               <div class="form-group">
+                  <label for="remarque">Rapport de l'enseignant</label>
+                  <Textarea rows="3" cols="30" name="remarque" class="form-control"></Textarea>
+               </div>
+               <br><br>
+               <input type="submit" class="btn btn-primary" value="Valider"/>
+            </form>
+        </div>
+      </div>
+   </div>
+</body>
+</html>

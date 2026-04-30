@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{template}">
+<head>
+<meta charset="UTF-8">
+<title>Gérer les cours</title>
+</head>
+<body>
+   <div layout:fragment="contenu">   
+      <a th:href="@{/cours/infos}" class="btn btn-primary">Ajouter un cours</a>
+       <th:block th:if="${message != null}">
+         <div class="alert alert-success" th:text="${message}"></div>
+      </th:block>    
+      <div class="table-responsive">
+          <table class="table striped-table">
+             <tbody>
+                    <tr>
+                       <td>INTITULE</td><td th:text="${cours.intitule}"></td>
+                    </tr>
+                    <tr>
+                       <td>ENSEIGNANT</td><td th:text="${cours.enseignant.nom}"></td>
+                    </tr>
+                    <tr>
+                       <td>DATE</td><td th:text="${cours.debut}"></td>
+                    </tr>
+             </tbody>
+          </table>
+      </div>
+   </div>
+</body>
+</html>

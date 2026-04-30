@@ -3,11 +3,42 @@
 layout:decorate="~{template}">
 <head>
 <meta charset="UTF-8">
-<title>Liste de cours</title>
+<title>Gérer les cours</title>
 </head>
 <body>
-   <div layout:fragment="contenu">
-      LISTE DES COURS
+   <div layout:fragment="contenu">   
+      <a th:href="@{/cours/create}" class="btn btn-primary">Ajouter un cours</a>
+       <th:block th:if="${message != null}">
+         <div class="alert alert-success" th:text="${message}"></div>
+      </th:block>    
+      <div class="table-responsive">
+          <table class="table">
+             <thead>
+                <tr>
+                   <th>ID</th>
+                   <th>INTITULE</th>
+                   <th>ENSEIGNE LE</th>
+                   <th>ENSEIGNANT</th>
+                   <th>ACTION</th>
+                </tr>
+             </thead>
+             <tbody>
+                 <th:bock th:each="e:${listeCours}">
+                    <tr>
+                    <td th:text="${e.id}"></td>
+                    <td th:text="${e.intitule}"></td>
+                    <td th:text="${e.debut}"></td>
+                    <td th:text="${e.enseignant.nom}"></td>
+                    <td>
+                        <a th:href="@{/cours/infos/{id}(id=${e.id})}" class="btn btn-success" >
+                          Gérer les présences
+                        </a>
+                    </td>
+                 </tr>
+                 </th:bock>
+             </tbody>
+          </table>
+      </div>
    </div>
 </body>
 </html>

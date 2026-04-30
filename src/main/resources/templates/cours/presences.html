@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{template}">
+<head>
+<meta charset="UTF-8">
+<title>Gérer les cours</title>
+</head>
+<body>
+   <div layout:fragment="contenu">
+       <th:block th:if="${message != null}">
+         <div class="alert alert-success" th:text="${message}"></div>
+      </th:block>    
+      <div class="table-responsive">
+          <table class="table striped-table">
+             <tbody>
+                    <tr>
+                       <td>INTITULE</td><td th:text="${cours.intitule}"></td>
+                    </tr>
+                    <tr>
+                       <td>ENSEIGNANT</td><td th:text="${cours.enseignant.nom}"></td>
+                    </tr>
+                    <tr>
+                       <td>DATE</td><td th:text="${cours.debut}"></td>
+                    </tr>
+             </tbody>
+          </table>
+      </div>
+      
+      <div class="table-responsive">
+          <form id="form" th:action="@{/cours/presence/valider/{id}(id=${cours.id})}" method="post">
+               <table class="table">
+               <thead>
+                <tr>
+                   <th>MATRICULE</th>
+                   <th>NOM</th>
+                   <th>PRESENCE</th>
+                   <th>NOTES</th>
+                </tr>
+             </thead>
+             <tbody>
+                    <tr th:each="e:${etudiants}">
+                    <td th:text="${e.matricule}"></td>
+                    <td th:text="${e.nom}"></td>
+                    
+                    <td>
+                       <input type="hidden" th:value="${e.id}" name="id"/>
+                       <input type="checkbox" class="presence"/>
+                       <input type="hidden" name="presents" value=0 class="form-control"/>
+                    </td>
+                    <td>
+                       <input type="text" name="notes" class="form-control notes" placeholder="Saisir une note /10"/>
+                    </td>
+                    <td></td>
+                 </tr>
+             </tbody>
+          </table>
+          <input type="submit" value="Enregistrer" class="btn btn-primary"/>
+        </form>
+      </div>
+     </div>
+  <th:block layout:fragment="scripts">
+<script type="text/javascript">
+   let form=document.querySelectorAll("#form");
+   let valeurs="";
+   form[0].addEventListener("submit", function(e){
+     /* let presences = []; */
+     form[0].querySelectorAll('tr').forEach(function(tr){
+       let elt=tr.querySelectorAll("td input[name='id']");
+       let checkbox=tr.querySelectorAll("td input[type='checkbox']");
+       let note=tr.querySelectorAll("td input[name='notes']");
+       if(elt.length>0){
+          if(note[0].value=="")
+        	  note[0].value= -1;
+          if(checkbox[0].checked)
+        	  checked[0].nextElementSibling.value=1;
+          else
+        	  checkbox[0].nextElementSibling.value=0;
+       }
+     });
+   });
+</script>  
+</th:block> 
+</body>
+</html>

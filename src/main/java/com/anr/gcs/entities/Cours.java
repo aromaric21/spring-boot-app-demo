@@ -1,7 +1,7 @@
 package com.anr.gcs.entities;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
-import java.util.Date;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,7 +20,7 @@ public class Cours {
 	private long id;
 	private String intitule;
 	private String remarque;
-	private Date debut;
+	private LocalDateTime debut;
 	private int duree;
 	@OneToMany(mappedBy = "cours")
 	private Collection<Participation> participations;
@@ -28,7 +28,18 @@ public class Cours {
 	private Enseignant enseignant;
 	
 	
-	
+	public Cours() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	public Cours(String intitule, String remarque, LocalDateTime debut, int duree, Enseignant enseignant) {
+		super();
+		this.intitule = intitule;
+		this.remarque = remarque;
+		this.debut = debut;
+		this.duree = duree;
+		this.enseignant = enseignant;
+	}
 	public Collection<Participation> getParticipations() {
 		return participations;
 	}
@@ -53,10 +64,10 @@ public class Cours {
 	public void setRemarque(String remarque) {
 		this.remarque = remarque;
 	}
-	public Date getDebut() {
+	public LocalDateTime getDebut() {
 		return debut;
 	}
-	public void setDebut(Date debut) {
+	public void setDebut(LocalDateTime debut) {
 		this.debut = debut;
 	}
 	public int getDuree() {
@@ -71,6 +82,5 @@ public class Cours {
 	public void setEnseignant(Enseignant enseignant) {
 		this.enseignant = enseignant;
 	}
-	
 	
 }

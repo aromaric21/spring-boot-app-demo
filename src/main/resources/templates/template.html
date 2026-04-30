@@ -23,7 +23,7 @@
           <a th:href="@{/enseignants}" class="btn btn-primary" th:classappend="${f ==null}? '': ${f}">
             Gérer les enseignants
           </a>
-          <a th:href="@{/cours/java}" class="btn btn-primary" th:classappend="${c ==null}? '': ${c}">
+          <a th:href="@{/cours}" class="btn btn-primary" th:classappend="${c ==null}? '': ${c}">
             Gérer les cours
           </a>
           <a th:href="@{/etudiants}" class="btn btn-primary" th:classappend="${e ==null}? '': ${e}">
@@ -41,7 +41,9 @@
        </div>
   </div>
   <div class="footer bg-primary"></div>
-</div>    
-<script type="text/javascript" th:src="@{/js/scripts.js}"></script>
+</div> 
+<th:block layout:fragment="scripts">
+
+</th:block>  
 </body>
 </html>
