@@ -33,6 +33,27 @@ layout:decorate="~{template}">
              </tbody>
           </table>
       </div>
+      
+      <nav aria-label="...">
+           <ul class="pagination">
+              <li class="page-item" th:classappend="${prev<0?'disabled':''}">
+                 <a class="page-link" th:href="@{enseignants(position=${prev}, taille=${size})}" tabindex="-1">
+                     Précédent
+                 </a>
+              </li>
+              <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPage - 1)}">
+                  <a class="page-link" th:classappend="${i==current}?active:''" 
+                       th:href="@{/enseignants(position=${i}, taille=${size})}" th:text="${i+1}"><span class="sr-only"></span> </a>
+              </li>
+              <li class="page-item">
+                  <a class="page-link" th:classappend="${next>totalPage-1?'disabled':''}" 
+                      th:href="@{/enseignants(position=${next}, taille=${size})}">
+                       Suivant
+                 </a>
+             </li>
+          </ul>
+     </nav>
+      
    </div>
 </body>
 </html>

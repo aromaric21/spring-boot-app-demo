@@ -6,6 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -113,10 +116,26 @@ public class HomeController {
 		return "cours/index";
 	}
 	
-	@GetMapping("/enseignants")
-	private String enseignant(Model model) {
+	@GetMapping({"/enseignants", "/formateurs", "/precepteurs"})
+	private String enseignant(Model model, 
+			@RequestParam(value = "taille", defaultValue = "1", required = false) int taille,
+			@RequestParam(value="position",defaultValue = "0", required=false) int position) {
+		
 		model.addAttribute("f", "active");
-		List<Enseignant> enseignants = enseignantDAO.findAll();
+		Pageable pageable =PageRequest.of(position, taille);
+		System.out.println("position : " +position+ " La taille : "+taille);
+		Page<Enseignant> page = enseignantDAO.findAll(pageable);
+		List<Enseignant> enseignants=page.getContent();
+		int current=page.getNumber();
+		int totalPage=page.getTotalPages();
+		int size=page.getSize();
+		int next=current + 1;
+		int prev=current - 1;
+		model.addAttribute("current", current);
+		model.addAttribute("size", size);
+		model.addAttribute("prev", prev);
+		model.addAttribute("next", next);
+		model.addAttribute("totalPage", totalPage);
 		model.addAttribute("enseignants", enseignants);
 		model.addAttribute("title", "LISTE DES ENSEIGNANTS");
 		return "enseignants/index";
